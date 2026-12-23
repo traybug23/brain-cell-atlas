@@ -24,7 +24,7 @@ st.set_page_config(
 )
 
 # API endpoint
-API_URL = "https://brain-cell-genes-atlas.vercel.app/"
+API_URL = "https://brain-cell-genes-atlas.vercel.app"
 
 # =============================================================================
 # Cell Type Colors
