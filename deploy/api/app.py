@@ -90,6 +90,9 @@ adata = None
 model = None
 gene_set = None
 
+def get_gene_source():
+    return adata.raw if adata.raw is not None else adata
+
 # =============================================================================
 # Constants
 # =============================================================================
@@ -319,7 +322,7 @@ app = FastAPI(
 # CRITICAL: Enable CORS for Streamlit frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"],
+    allow_origins=["http://localhost:8501", "http://127.0.0.1:8501", "https://brain-cell-atlas.streamlit.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
