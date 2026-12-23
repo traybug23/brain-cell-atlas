@@ -20,6 +20,7 @@ Endpoints:
 - GET /qc_dashboard : Quality control metrics
 - GET /pca_variance : PCA variance explained
 - GET /cell_type_profile/{cell_type} : Cell type details
+
 """
 
 import logging
@@ -32,10 +33,10 @@ import gdown
 def download_from_gdrive(file_id: str, destination: str):
     """Download file from Google Drive using gdown (handles large files/confirmations)."""
     if os.path.exists(destination):
-        logger.info(f"✅ Using cached file: {destination}")
+        logger.info(f"Using cached file: {destination}")
         return
     
-    logger.info(f"📥 Downloading from Google Drive to {destination}...")
+    logger.info(f"Downloading from Google Drive to {destination}...")
     
     # Create directory if needed
     os.makedirs(os.path.dirname(destination), exist_ok=True)
@@ -225,7 +226,7 @@ async def lifespan(app: FastAPI):
         # Deployment Trigger: 2026-01-31 20:45
         # Replace these IDs with your actual Google Drive File IDs
         # ------------------------------------------------------------------
-        DATA_FILE_ID = "1ZwSfQ6CMy9nOyn3smIjs4SJggIJOgHdp"
+        DATA_FILE_ID = "1fNumUE1ub3G03kc_4D0TqhTAAfk6PQxT"
         MODEL_FILE_ID = "1RStpgcZOTAEj8hM8hBWKmjd_kDKLWg8n"
         # ------------------------------------------------------------------
         
@@ -243,11 +244,11 @@ async def lifespan(app: FastAPI):
             load_path_model = str(model_path)
         else:
             # Fallback for local development if files are present
-            logger.warning("⚠️ Google Drive IDs not set. Checking local paths...")
+            logger.warning("Google Drive IDs not set. Checking local paths...")
             load_path_data = "../../data/human_mtg_brain_atlas_final.h5ad"
             load_path_model = "../../results/models/cell_type_classifier.pkl"
 
-        logger.info(f"📂 Loading data from: {load_path_data}")
+        logger.info(f" Loading data from: {load_path_data}")
         adata = sc.read_h5ad(load_path_data)
         
         # ------------------------------------------------------------------
@@ -255,7 +256,7 @@ async def lifespan(app: FastAPI):
         # Ensure 'cell_type' column exists by mapping common alternatives
         # ------------------------------------------------------------------
         if 'cell_type' not in adata.obs.columns:
-            logger.warning("⚠️ 'cell_type' column missing! Attempting auto-fix...")
+            logger.warning(" 'cell_type' column missing! Attempting auto-fix...")
             logger.info(f"Available columns: {adata.obs.columns.tolist()}")
             
             # Common alternatives in MTG datasets
@@ -267,7 +268,7 @@ async def lifespan(app: FastAPI):
             found = False
             for alt in alternatives:
                 if alt in adata.obs.columns:
-                    logger.info(f"✅ Found alternative column: '{alt}'. Renaming to 'cell_type'.")
+                    logger.info(f" Found alternative column: '{alt}'. Renaming to 'cell_type'.")
                     adata.obs['cell_type'] = adata.obs[alt].astype(str)
                     found = True
                     break
@@ -282,7 +283,7 @@ async def lifespan(app: FastAPI):
         adata.obs['cell_type'] = adata.obs['cell_type'].astype(str)
         # ------------------------------------------------------------------
 
-        logger.info(f"🤖 Loading model from: {load_path_model}")
+        logger.info(f"Loading model from: {load_path_model}")
         model = joblib.load(load_path_model)
         
         # Create fast lookup set for gene validation (O(1) search)
@@ -290,7 +291,7 @@ async def lifespan(app: FastAPI):
         
         logger.info(f"✅ Loaded {adata.n_obs:,} cells, {adata.n_vars:,} genes")
         logger.info(f"✅ Cell types: {adata.obs['cell_type'].unique().tolist()}")
-        logger.info("🟢 API Ready!")
+        logger.info(" API Ready!")
         
         yield
         

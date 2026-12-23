@@ -1,7 +1,6 @@
-# Brain Cell Atlas Dashboard - Frontend Dependencies
-# Install: pip install -r requirements.txt
-
-streamlit==1.29.0
-requests==2.31.0
-pandas==2.0.3
-plotly==5.18.0
+streamlit==1.69.0
+requests==2.34.2
+numpy==2.5.5
+pandas==3.1.2
+plotly==7.2.0
+matplotlib==3.11.2
